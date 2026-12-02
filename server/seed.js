@@ -11,9 +11,10 @@ const Listing = require('./models/Listing');
 const Conversation = require('./models/Conversation');
 const Message = require('./models/Message');
 
-// Demo-only passwords for local data.
-const ADMIN_PASSWORD = 'Admin@12345';
-const USER_PASSWORD = 'Password@123';
+// The defaults are public (they are in the README), so they are for local data
+// only. Set these variables when seeding a database that others can reach.
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'Admin@12345';
+const USER_PASSWORD = process.env.SEED_USER_PASSWORD || 'Password@123';
 
 // key = short name used below to link listings and conversations to users.
 const users = [
