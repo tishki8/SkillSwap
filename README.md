@@ -184,23 +184,6 @@ Open http://localhost:5173.
 
 `.env` files are git-ignored; only `.env.example` files are committed.
 
-## Deploying to Vercel
-
-One Vercel project serves both parts: the built React app as static files, and the
-Express app as a serverless function (`api/index.js`). `vercel.json` holds the
-build settings and routes.
-
-1. Create a hosted MongoDB database (for example on MongoDB Atlas) that accepts
-   connections from Vercel, and copy its connection string. Include a database
-   name in it, such as `/skillswap_platform`.
-2. In Vercel, import this repository and keep the root directory as the project root.
-3. Add the environment variables `MONGO_URI` and `JWT_SECRET` (a new random value),
-   and optionally `JWT_EXPIRES_IN`.
-4. Deploy.
-5. Seed the hosted database once from your machine, with `MONGO_URI`,
-   `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` set in your shell. The default
-   passwords below are public, so do not use them on a deployed site.
-
 ## Tests
 
 With MongoDB running:
@@ -233,4 +216,4 @@ Aisha has two mutual matches and three partial matches.
 - The token is stored in `localStorage`, and it cannot be revoked before expiry except by deleting the account.
 - Two simultaneous "start conversation" requests for the same pair could create two conversations.
 - There is no rate limiting on login.
-- The Vite proxy is for development only; on Vercel the routes in `vercel.json` keep the app and API on one origin.
+- The Vite proxy is for development; a deployment would need a reverse proxy or CORS setup.
